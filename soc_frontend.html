@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AegisPay • Autonomous Defense</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&amp;family=Inter:wght@400;500;600&amp;display=swap');
+       
+        :root {
+            --neon-pink: #ff4fd8;
+            --neon-purple: #8b5cf6;
+            --neon-violet: #a855f7;
+        }
+       
+        body {
+            font-family: 'Inter', system_ui, sans-serif;
+            background: radial-gradient(circle at center, #1a0f2e 0%, #0a0a0a 70%);
+            overflow-x: hidden;
+        }
+       
+        .mono { font-family: 'JetBrains Mono', monospace; }
+       
+        .glass {
+            background: rgba(15, 23, 42, 0.65);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+        }
+       
+        .neon-border {
+            border: 1px solid rgba(139, 92, 246, 0.4);
+            box-shadow: 0 0 15px -3px rgb(139 92 246),
+                        0 0 6px -4px rgb(255 79 216);
+        }
+       
+        .neon-pink-glow {
+            box-shadow: 0 0 20px #ff4fd8,
+                        0 0 40px rgba(255, 79, 216, 0.5);
+        }
+       
+        .neon-purple-glow {
+            box-shadow: 0 0 20px #8b5cf6,
+                        0 0 40px rgba(139, 92, 246, 0.5);
+        }
+       
+        .header-glow {
+            text-shadow: 0 0 20px #ff4fd8,
+                         0 0 40px #8b5cf6;
+        }
+       
+        .scan-line {
+            position: relative;
+        }
+       
+        .scan-line::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: 0;
+            width: 100%;
+            height: 3px;
+            background: linear-gradient(transparent, rgba(139, 92, 246, 0.9), transparent);
+            animation: scan 4s linear infinite;
+            opacity: 0.15;
+        }
+       
+        @keyframes scan {
+            0% { top: -100%; }
+            100% { top: 300%; }
+        }
+       
+        .pulse-glow {
+            animation: pulse-glow 2s ease-in-out infinite;
+        }
+       
+        @keyframes pulse-glow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.85; }
+        }
+       
+        .card-hover {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+       
+        .card-hover:hover {
+            transform: translateY(-4px) rotateX(8deg);
+            box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.4);
+        }
+       
+        .metric-number {
+            transition: all 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+       
+        .verdict-badge {
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+       
+        .cyber-grid {
+            background-image:
+                linear-gradient(rgba(139, 92, 246, 0.08) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(139, 92, 246, 0.08) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* Defense Shield Logo Styling */
+        .defense-logo {
+            width: 42px;
+            height: 42px;
+            position: relative;
+        }
+        .defense-logo svg {
+            filter: drop-shadow(0 0 12px #ff4fd8);
+        }
+    </style>
+</head>
+<body class="bg-black text-zinc-100 min-h-screen pb-12">
+    <!-- Ambient Background Layer -->
+    <div class="fixed inset-0 cyber-grid pointer-events-none z-0"></div>
+    <div class="fixed inset-0 bg-[radial-gradient(at_50%_30%,rgba(139,92,246,0.12),transparent_70%)] pointer-events-none z-0"></div>
+    
+    <!-- Wider Container -->
+    <div class="w-full max-w-[1480px] mx-auto relative z-10 px-8 pt-8">
+       
+        <!-- HEADER -->
+        <div class="flex flex-col md:flex-row justify-between items-start md:items-center pb-8 border-b border-white/10 gap-6">
+            <div class="flex items-center gap-4">
+                <!-- NEW DEFENSE SHIELD LOGO -->
+                <div class="defense-logo">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L4 6V12C4 17.5 8 21 12 22C16 21 20 17.5 20 12V6L12 2Z" 
+                              stroke="#8b5cf6" stroke-width="2.5" stroke-linejoin="round"/>
+                        <path d="M12 8V16" stroke="#ff4fd8" stroke-width="2" stroke-linecap="round"/>
+                        <path d="M9 11L12 14L15 11" stroke="#ff4fd8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+
+                <div>
+                    <div class="flex items-center gap-3">
+                        <h1 class="text-3xl font-bold tracking-tighter header-glow">AEGIS<span class="text-[#ff4fd8]">PAY</span></h1>
+                        <div class="px-2.5 py-0.5 text-[10px] font-mono tracking-[2px] bg-white/5 border border-[#8b5cf6]/50 text-[#8b5cf6] rounded">AI CORE v2.1</div>
+                    </div>
+                    <p class="text-sm text-zinc-400 tracking-widest font-light">AUTONOMOUS MULTI-AGENT SIEM &amp; FRAUD DEFENSE PLATFORM</p>
+                </div>
+            </div>
+           
+            <div class="flex items-center gap-3 bg-zinc-950/80 border border-white/10 px-4 py-2 rounded-2xl">
+                <div onclick="toggleStream()" id="streamBtn"
+                     class="flex items-center gap-2 bg-gradient-to-r from-[#ff4fd8] to-[#8b5cf6] text-black px-6 py-3 rounded-xl font-semibold text-sm cursor-pointer hover:scale-105 active:scale-95 transition-all duration-200 shadow-lg shadow-pink-500/50">
+                    <span id="streamIcon">▶</span>
+                    <span id="streamText">START INGESTION STREAM</span>
+                </div>
+               
+                <button onclick="resetDashboard()" id="resetBtn"
+                        class="px-5 py-3 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 hover:border-rose-500/30 text-zinc-400 hover:text-rose-400 rounded-xl transition-all flex items-center gap-2">
+                    <span>RESET</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Rest of your dashboard remains exactly the same -->
+        <!-- METRIC ROW - Smaller -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8">
+            <div onclick="this.classList.add('scale-105'); setTimeout(()=>this.classList.remove('scale-105'),300)"
+                 class="glass neon-border rounded-3xl p-5 card-hover cursor-pointer group">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <div class="text-xs font-mono tracking-widest text-zinc-500">EVENTS INGESTED</div>
+                        <div id="count-total" class="metric-number text-5xl font-black font-mono text-white mt-2 tabular-nums">0</div>
+                    </div>
+                    <div class="w-9 h-9 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 group-hover:rotate-12 transition">
+                        📡
+                    </div>
+                </div>
+                <div class="h-1.5 bg-zinc-800 rounded-full mt-6 overflow-hidden">
+                    <div class="h-full w-3/4 bg-gradient-to-r from-emerald-400 to-cyan-400 rounded-full"></div>
+                </div>
+            </div>
+           
+            <div onclick="this.classList.add('scale-105'); setTimeout(()=>this.classList.remove('scale-105'),300)"
+                 class="glass neon-border rounded-3xl p-5 card-hover cursor-pointer group">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <div class="text-xs font-mono tracking-widest text-zinc-500">VERIFIED SAFE</div>
+                        <div id="count-allow" class="metric-number text-5xl font-black font-mono text-emerald-400 mt-2 tabular-nums">0</div>
+                    </div>
+                    <div class="w-9 h-9 rounded-2xl bg-emerald-500/10 flex items-center justify-center text-emerald-400 group-hover:rotate-12 transition">
+                        ✅
+                    </div>
+                </div>
+            </div>
+           
+            <div onclick="this.classList.add('scale-105'); setTimeout(()=>this.classList.remove('scale-105'),300)"
+                 class="glass neon-border rounded-3xl p-5 card-hover cursor-pointer group">
+                <div class="flex justify-between items-start">
+                    <div>
+                        <div class="text-xs font-mono tracking-widest text-zinc-500">MITIGATED THREATS</div>
+                        <div id="count-block" class="metric-number text-5xl font-black font-mono text-rose-400 mt-2 tabular-nums">0</div>
+                    </div>
+                    <div class="w-9 h-9 rounded-2xl bg-rose-500/10 flex items-center justify-center text-rose-400 group-hover:rotate-12 transition">
+                        🛡️
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ... (All other sections remain unchanged) ... -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 mt-8">
+            <!-- LEFT COLUMN -->
+            <div class="lg:col-span-8 space-y-6">
+                <!-- LIVE TELEMETRY -->
+                <div class="glass neon-border rounded-3xl p-5 scan-line">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2">
+                            <div class="w-2 h-2 bg-[#ff4fd8] rounded-full animate-pulse"></div>
+                            <span class="font-mono text-xs tracking-widest text-zinc-400">LIVE PAYLOAD STREAM</span>
+                        </div>
+                        <div id="log-txid" class="font-mono text-xs text-[#8b5cf6]">TX-NONE</div>
+                    </div>
+                   
+                    <div id="log-display"
+                         class="mono bg-black/60 border border-white/10 p-5 rounded-2xl min-h-[88px] text-sm leading-relaxed text-zinc-300">
+                        Initialize stream to begin real-time financial threat ingestion...
+                    </div>
+                   
+                    <div id="analyst-summary"
+                         class="hidden mt-4 p-4 bg-black/40 border border-purple-500/20 rounded-2xl text-xs mono text-zinc-400 leading-relaxed">
+                    </div>
+                </div>
+               
+                <!-- AGENT SCORES -->
+                <div>
+                    <div class="uppercase font-mono text-xs tracking-widest text-zinc-500 mb-3 flex items-center gap-2">
+                        <span class="text-purple-400">MULTI-AGENT</span>
+                        INTELLIGENCE CORE
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="glass neon-border rounded-3xl p-5 card-hover">
+                            <div class="flex items-center gap-3">
+                                <div class="text-xl">🛰️</div>
+                                <div class="flex-1">
+                                    <div class="text-white text-sm font-medium">THREAT INTELLIGENCE</div>
+                                    <div class="h-1 bg-zinc-800 rounded mt-3">
+                                        <div id="threat-bar" class="h-1 bg-gradient-to-r from-pink-500 to-purple-500 rounded w-0 transition-all"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex justify-between items-baseline">
+                                <span class="text-xs text-zinc-500">CONFIDENCE</span>
+                                <span id="score-threat" class="mono text-3xl font-bold text-white tabular-nums">0.00</span>
+                            </div>
+                        </div>
+                       
+                        <div class="glass neon-border rounded-3xl p-5 card-hover">
+                            <div class="flex items-center gap-3">
+                                <div class="text-xl">🧠</div>
+                                <div class="flex-1">
+                                    <div class="text-white text-sm font-medium">BEHAVIORAL PROFILING</div>
+                                    <div class="h-1 bg-zinc-800 rounded mt-3">
+                                        <div id="behavioral-bar" class="h-1 bg-gradient-to-r from-pink-500 to-purple-500 rounded w-0 transition-all"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex justify-between items-baseline">
+                                <span class="text-xs text-zinc-500">CONFIDENCE</span>
+                                <span id="score-behavioral" class="mono text-3xl font-bold text-white tabular-nums">0.00</span>
+                            </div>
+                        </div>
+                       
+                        <div class="glass neon-border rounded-3xl p-5 card-hover">
+                            <div class="flex items-center gap-3">
+                                <div class="text-xl">⚖️</div>
+                                <div class="flex-1">
+                                    <div class="text-white text-sm font-medium">FRAUD GOVERNANCE</div>
+                                    <div class="h-1 bg-zinc-800 rounded mt-3">
+                                        <div id="governance-bar" class="h-1 bg-gradient-to-r from-pink-500 to-purple-500 rounded w-0 transition-all"></div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4 flex justify-between items-baseline">
+                                <span class="text-xs text-zinc-500">CONFIDENCE</span>
+                                <span id="score-governance" class="mono text-3xl font-bold text-white tabular-nums">0.00</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+           
+            <!-- FUSION CORE - Smaller -->
+            <div class="lg:col-span-4">
+                <div class="glass neon-purple-glow rounded-3xl p-6 h-full flex flex-col items-center justify-center relative overflow-hidden">
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <div class="w-44 h-44 border border-purple-500/30 rounded-full ring absolute ring-1 ring-offset-8 ring-offset-zinc-950 ring-purple-500/20"></div>
+                    </div>
+                   
+                    <div class="relative text-center z-10">
+                        <div class="text-[10px] font-mono tracking-[3px] text-purple-400 mb-1">ENSEMBLE FUSION</div>
+                        <div id="score-fusion"
+                             class="metric-number text-6xl font-black mono text-white tracking-tighter tabular-nums">0.00</div>
+                        <div class="text-xs font-mono text-zinc-500">AI CONFIDENCE</div>
+                       
+                        <div id="verdict-badge"
+                             class="verdict-badge mt-6 mx-auto px-8 py-3 text-xs font-bold mono tracking-widest border rounded-2xl w-fit">
+                            PENDING
+                        </div>
+                    </div>
+                   
+                    <div class="absolute w-28 h-28 bg-purple-600/10 rounded-full blur-3xl -z-10"></div>
+                </div>
+            </div>
+        </div>
+       
+        <!-- MITIGATION LEDGER -->
+        <div class="mt-8 glass neon-border rounded-3xl p-5">
+            <div class="flex items-center justify-between mb-4">
+                <div class="uppercase font-mono text-xs tracking-widest text-zinc-400">MITIGATION LEDGER • LIVE</div>
+                <div class="text-xs text-emerald-400 mono flex items-center gap-1">
+                    <span class="relative flex h-3 w-3">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-3 w-3 bg-emerald-500"></span>
+                    </span>
+                    LIVE
+                </div>
+            </div>
+           
+            <div id="ledger-box"
+                 class="mono text-sm text-zinc-400 max-h-[240px] overflow-y-auto pr-2 space-y-3 custom-scroll">
+                <div id="ledger-empty" class="italic text-center py-12 text-zinc-500">
+                    No events processed yet. Start the stream.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Your full script (unchanged)
+        let isPlaying = false;
+        let timer = null;
+        let counters = { total: 0, ALLOW: 0, BLOCK: 0 };
+        const streamBtn = document.getElementById('streamBtn');
+       
+        function toggleStream() {
+            isPlaying = !isPlaying;
+            if (isPlaying) {
+                streamBtn.innerHTML = `
+                    <span id="streamIcon">⏸</span>
+                    <span id="streamText">PAUSE STREAM</span>
+                `;
+                streamBtn.classList.add('!from-amber-400', '!to-orange-500');
+                triggerDetection();
+                timer = setInterval(triggerDetection, 4200);
+            } else {
+                streamBtn.innerHTML = `
+                    <span id="streamIcon">▶</span>
+                    <span id="streamText">START INGESTION STREAM</span>
+                `;
+                streamBtn.classList.remove('!from-amber-400', '!to-orange-500');
+                clearInterval(timer);
+            }
+        }
+       
+        function animateCounter(el, target) {
+            const start = parseFloat(el.innerText) || 0;
+            const duration = 800;
+            const startTime = performance.now();
+           
+            function update(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const value = Math.floor(start + (target - start) * progress);
+                el.innerText = value;
+                if (progress < 1) {
+                    requestAnimationFrame(update);
+                } else {
+                    el.innerText = target;
+                }
+            }
+            requestAnimationFrame(update);
+        }
+       
+        async function triggerDetection() {
+            const verdictBadge = document.getElementById('verdict-badge');
+            verdictBadge.innerText = "POLLING...";
+            verdictBadge.className = `verdict-badge mt-6 mx-auto px-8 py-3 text-xs font-bold mono tracking-widest border border-blue-500/40 bg-blue-950/30 text-blue-400 rounded-2xl w-fit pulse-glow`;
+           
+            try {
+                const nextLogResponse = await fetch('http://127.0.0.1:8000/next-transaction');
+                if (!nextLogResponse.ok) throw new Error("Backend offline");
+               
+                const logItem = await nextLogResponse.json();
+               
+                if (!logItem || logItem.status === "empty") {
+                    document.getElementById('log-display').innerHTML = `<span class="text-emerald-400">✓</span> All transactions processed. Awaiting new activity...`;
+                    verdictBadge.innerText = "IDLE";
+                    verdictBadge.className = `verdict-badge mt-6 mx-auto px-8 py-3 text-xs font-bold mono tracking-widest border border-zinc-700 bg-zinc-900 text-zinc-400 rounded-2xl w-fit`;
+                    return;
+                }
+               
+                document.getElementById('log-txid').innerText = logItem.transaction_id || "TX-LIVE";
+                document.getElementById('log-display').innerHTML = `
+                    <span class="text-purple-400">[${logItem.timestamp || 'NOW'}]</span>
+                    <span class="text-[#ff4fd8]">${logItem.merchant || 'MERCHANT'}</span> •
+                    $${parseFloat(logItem.amount || 0).toLocaleString()}
+                    <span class="text-zinc-500">(${logItem.merchant_category || 'unknown'})</span>
+                `;
+               
+                verdictBadge.innerText = "ANALYZING";
+                verdictBadge.className = `verdict-badge mt-6 mx-auto px-8 py-3 text-xs font-bold mono tracking-widest border border-purple-500/40 bg-purple-950/30 text-purple-300 rounded-2xl w-fit pulse-glow`;
+               
+                const analyzeResponse = await fetch('http://127.0.0.1:8000/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(logItem)
+                });
+               
+                const data = await analyzeResponse.json();
+               
+                const threatScore = (data.individual_reports?.threat?.score ?? 0).toFixed(2);
+                const behavioralScore = (data.individual_reports?.behavioral?.score ?? 0).toFixed(2);
+                const governanceScore = (data.individual_reports?.governance?.score ?? 0).toFixed(2);
+                const fusionScore = (data.fusion_score ?? 0).toFixed(2);
+               
+                document.getElementById('score-threat').innerText = threatScore;
+                document.getElementById('score-behavioral').innerText = behavioralScore;
+                document.getElementById('score-governance').innerText = governanceScore;
+                document.getElementById('score-fusion').innerText = fusionScore;
+               
+                document.getElementById('threat-bar').style.width = `${Math.min(parseFloat(threatScore) * 100, 100)}%`;
+                document.getElementById('behavioral-bar').style.width = `${Math.min(parseFloat(behavioralScore) * 100, 100)}%`;
+                document.getElementById('governance-bar').style.width = `${Math.min(parseFloat(governanceScore) * 100, 100)}%`;
+               
+                const summaryBox = document.getElementById('analyst-summary');
+                summaryBox.classList.remove('hidden');
+                summaryBox.innerHTML = `<span class="text-purple-400">AGENT NARRATIVE:</span> ${data.plain_english || 'Multi-agent consensus reached.'}`;
+               
+                const v = data.verdict || "ALLOW";
+                verdictBadge.innerText = v;
+               
+                if (v === "ALLOW") {
+                    verdictBadge.className = `verdict-badge mt-6 mx-auto px-8 py-3 text-xs font-bold mono tracking-widest border border-emerald-400 bg-emerald-950/50 text-emerald-300 rounded-2xl w-fit neon-pink-glow`;
+                } else {
+                    verdictBadge.className = `verdict-badge mt-6 mx-auto px-8 py-3 text-xs font-bold mono tracking-widest border border-rose-400 bg-rose-950/50 text-rose-300 rounded-2xl w-fit neon-pink-glow`;
+                }
+               
+                counters.total++;
+                counters[v] = (counters[v] || 0) + 1;
+               
+                animateCounter(document.getElementById('count-total'), counters.total);
+                animateCounter(document.getElementById('count-allow'), counters.ALLOW);
+                animateCounter(document.getElementById('count-block'), counters.BLOCK);
+               
+                const emptyMsg = document.getElementById('ledger-empty');
+                if (emptyMsg) emptyMsg.remove();
+               
+                const item = document.createElement('div');
+                item.className = `flex justify-between items-center py-2 px-4 bg-black/30 rounded-2xl border border-white/5 hover:border-purple-500/30 transition-all`;
+                item.innerHTML = `
+                    <div>
+                        <span class="text-purple-400">#${counters.total}</span>
+                        <span class="text-zinc-400 ml-3">${logItem.transaction_id || 'TX'}</span>
+                        <span class="ml-3 text-xs">${logItem.merchant || ''}</span>
+                    </div>
+                    <div class="text-right">
+                        <span class="font-bold ${v === 'ALLOW' ? 'text-emerald-400' : 'text-rose-400'}">${v}</span>
+                        <span class="block text-[10px] text-zinc-500">μ:${fusionScore}</span>
+                    </div>
+                `;
+                document.getElementById('ledger-box').prepend(item);
+               
+            } catch (err) {
+                console.error(err);
+                verdictBadge.innerText = "CORE OFFLINE";
+                verdictBadge.className = `verdict-badge mt-6 mx-auto px-8 py-3 text-xs font-bold mono tracking-widest border border-rose-500 bg-rose-950/60 text-rose-400 rounded-2xl w-fit`;
+            }
+        }
+       
+        function resetDashboard() {
+            clearInterval(timer);
+            isPlaying = false;
+            counters = { total: 0, ALLOW: 0, BLOCK: 0 };
+           
+            streamBtn.innerHTML = `
+                <span id="streamIcon">▶</span>
+                <span id="streamText">START INGESTION STREAM</span>
+            `;
+            streamBtn.classList.remove('!from-amber-400', '!to-orange-500');
+           
+            document.getElementById('count-total').innerText = '0';
+            document.getElementById('count-allow').innerText = '0';
+            document.getElementById('count-block').innerText = '0';
+           
+            document.getElementById('score-threat').innerText = '0.00';
+            document.getElementById('score-behavioral').innerText = '0.00';
+            document.getElementById('score-governance').innerText = '0.00';
+            document.getElementById('score-fusion').innerText = '0.00';
+           
+            document.getElementById('threat-bar').style.width = '0%';
+            document.getElementById('behavioral-bar').style.width = '0%';
+            document.getElementById('governance-bar').style.width = '0%';
+           
+            document.getElementById('log-txid').innerText = "TX-NONE";
+            document.getElementById('log-display').innerHTML = `Waiting for active database streams... <span class="text-purple-400">Initialize stream payload.</span>`;
+            document.getElementById('analyst-summary').classList.add('hidden');
+           
+            const verdictBadge = document.getElementById('verdict-badge');
+            verdictBadge.innerText = "PENDING";
+            verdictBadge.className = `verdict-badge mt-6 mx-auto px-8 py-3 text-xs font-bold mono tracking-widest border border-zinc-700 bg-zinc-900 text-zinc-400 rounded-2xl w-fit`;
+           
+            document.getElementById('ledger-box').innerHTML = `
+                <div id="ledger-empty" class="italic text-center py-12 text-zinc-500">
+                    Dashboard reset. Ready for new session.
+                </div>
+            `;
+        }
+       
+        document.addEventListener('keydown', function(e) {
+            if (e.key === "r" || e.key === "R") {
+                if (confirm("Reset entire dashboard?")) resetDashboard();
+            }
+            if (e.key === "s" || e.key === "S") {
+                toggleStream();
+            }
+        });
+       
+        window.onload = function() {
+            console.log('%cAegisPay AI Defense Platform initialized', 'color:#8b5cf6; font-family:monospace');
+           
+            setTimeout(() => {
+                const fusion = document.getElementById('score-fusion');
+                fusion.style.transform = 'scale(1.15)';
+                setTimeout(() => fusion.style.transform = 'scale(1)', 280);
+            }, 1200);
+        };
+    </script>
+</body>
+</html>
